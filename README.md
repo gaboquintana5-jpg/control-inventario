@@ -1,35 +1,71 @@
-# Control de Inventario (v1)
+# Control de Inventario
 
-> **Demo en vivo:** [Abrir Control de Inventario](https://gaboquintana5-jpg.github.io/control-inventario/)
+Aplicación web ligera para llevar el inventario de un pequeño negocio. Está hecha con **HTML, CSS y JavaScript puro**, sin librerías ni servidor: se abre en el navegador y funciona.
 
-Aplicación web ligera de gestión de inventario (CRUD) construida con **HTML, CSS y JavaScript puro**, pensada para pequeños negocios, demos locales y portafolio frontend sin dependencias externas.
+**[Probar la demo en vivo](https://gaboquintana5-jpg.github.io/control-inventario/)**
 
-## Características implementadas (v1)
+<!-- Cuando subas una captura de pantalla al repositorio (por ejemplo "captura.png"), quita las marcas de comentario de la línea de abajo -->
+<!-- ![Captura de la aplicación](captura.png) -->
 
-- **CRUD completo de productos:** crear, editar, eliminar y ajustar stock rápido (`+1` / `-1`).
-- **Categorías dinámicas:** selector con categorías base y creación de nuevas categorías persistentes.
-- **Alertas de bajo stock:** resaltado visual en tabla y tarjeta de resumen cuando `stock <= stockMin`.
-- **Búsqueda y filtros:** búsqueda por nombre o categoría y filtro por estado (`Todos`, `Solo bajo stock`, `Stock normal`).
-- **Respaldos y portabilidad:**
-  - **JSON:** exportar e importar respaldos completos con validación de estructura (formato de ida y vuelta / *round-trip*).
-  - **CSV:** exportación optimizada para Excel en español (UTF-8 con BOM y separador `;`, incluyendo mitigación básica de *CSV formula injection*). Es un formato de salida/reporte, no de restauración completa.
-- **Trazabilidad mínima:** marca de `updatedAt` por producto y modal de **Historial** con los últimos 50 eventos.
-- **UX y accesibilidad:** modales propios (confirmación, historial y Guía/FAQ con tip dinámico), cierre con `Escape` y **modo oscuro** persistente.
+## ¿Para qué sirve?
 
-## Arquitectura y decisiones técnicas
+Permite registrar productos, ver cuáles se están agotando y sacar reportes para Excel, sin instalar nada. Los datos se guardan en el propio navegador.
 
-- **Persistencia local (`localStorage`):** los cambios se guardan al instante en el navegador del usuario (claves separadas para productos, categorías, historial y tema).
-- **Limitaciones reales de v1:**
-  - Los datos no se comparten entre dispositivos ni perfiles de navegador.
-  - Si se limpia el almacenamiento del sitio o se daña el perfil, se requiere restaurar un respaldo `.json`.
-  - No incluye autenticación, roles ni control de concurrencia multiusuario.
-  - En Excel, abrir un `.csv` puede mostrar el aviso de pérdida de formato al guardar; para conservar estilos o fórmulas conviene guardar como `.xlsx`. Si en algún equipo las tildes se ven alteradas, puede importarse vía **Datos > Obtener datos > De texto/CSV** eligiendo UTF-8.
+## Funciones
 
-## Estructura del proyecto
+- **Gestión de productos:** crear, editar, eliminar y ajustar el stock rápido con los botones `+1` y `-1`.
+- **Categorías:** categorías base y posibilidad de crear nuevas.
+- **Alertas de bajo stock:** el producto se resalta en la tabla cuando su stock es igual o menor al mínimo, y hay una tarjeta de resumen con el total.
+- **Búsqueda y filtros:** por nombre o categoría, y por estado (todos, solo bajo stock, stock normal).
+- **Historial:** registro de los últimos 50 cambios y fecha de última actualización por producto.
+- **Respaldos:**
+  - **JSON:** exportar e importar una copia completa de los datos, con validación del archivo.
+  - **CSV:** reporte listo para abrir en Excel en español (UTF-8 con BOM y separador `;`).
+- **Modo oscuro** y ventana de ayuda con preguntas frecuentes.
 
-```text
-control-inventario/
-├── index.html
-├── styles.css
-├── app.js
-└── README.md
+## Cómo usarla
+
+1. Abre la [demo](https://gaboquintana5-jpg.github.io/control-inventario/).
+2. Agrega 2 o 3 productos con su stock y su stock mínimo.
+3. Usa `+` y `-` para cambiar el stock. Cuando baje del mínimo, verás la alerta.
+4. Exporta un respaldo en JSON para guardar tus datos o un CSV para abrirlo en Excel.
+
+> Los datos se guardan en tu navegador. Para ver los mismos productos, usa el mismo navegador y el mismo perfil.
+
+## Tecnologías
+
+- HTML5
+- CSS3
+- JavaScript (ES6+)
+- `localStorage` para guardar los datos en el navegador
+- GitHub Pages para publicarla
+
+## Conceptos que se practican en el proyecto
+
+- Manipulación del DOM y manejo de eventos
+- CRUD (crear, leer, actualizar y eliminar)
+- Persistencia de datos con `localStorage`
+- Validación de archivos importados
+- Exportación a CSV compatible con Excel
+- Escapado de texto para evitar inyección de HTML y de fórmulas en el CSV
+
+## Limitaciones de esta versión (v1)
+
+- Los datos no se comparten entre dispositivos ni entre navegadores.
+- Si se borra el almacenamiento del sitio, hay que restaurar un respaldo `.json`.
+- No tiene usuarios, roles ni control de varios usuarios a la vez.
+- Al abrir el CSV en Excel, para conservar formato o fórmulas conviene guardarlo como `.xlsx`.
+
+## Ideas para próximas versiones
+
+- Guardar los datos en una base de datos para usarla desde varios dispositivos.
+- Exportar directamente a `.xlsx`.
+- Gráficos de movimiento de stock.
+
+## Sobre el desarrollo
+
+Este proyecto lo desarrollé con apoyo de inteligencia artificial (Gemini) como parte de mi aprendizaje de programación. Lo probé, lo revisé y lo publiqué.
+
+## Autor
+
+**Gabriel Quintana** · [GitHub](https://github.com/gaboquintana5-jpg)
