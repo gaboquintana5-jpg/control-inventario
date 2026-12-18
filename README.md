@@ -4,8 +4,7 @@ Aplicación web ligera para llevar el inventario de un pequeño negocio. Está h
 
 **[Probar la demo en vivo](https://gaboquintana5-jpg.github.io/control-inventario/)**
 
-<!-- Cuando subas una captura de pantalla al repositorio (por ejemplo "captura.png"), quita las marcas de comentario de la línea de abajo -->
-<!-- ![Captura de la aplicación](captura.png) -->
+![Captura de la aplicación](captura.png) 
 
 ## ¿Para qué sirve?
 
