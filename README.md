@@ -1,5 +1,7 @@
 # Control de Inventario (v1)
 
+> **Demo en vivo:** [Abrir Control de Inventario](https://gaboquintana5-jpg.github.io/control-inventario/)
+
 Aplicación web ligera de gestión de inventario (CRUD) construida con **HTML, CSS y JavaScript puro**, pensada para pequeños negocios, demos locales y portafolio frontend sin dependencias externas.
 
 ## Características implementadas (v1)
