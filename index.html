@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Control de Inventario</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="header">
+        <div class="header-row">
+            <div>
+                <h1>Control de Inventario</h1>
+                <p>Gestión local rápida con alerta de bajo stock</p>
+            </div>
+            <div class="header-actions">
+                <button type="button" id="btn-history" class="btn btn-secondary btn-sm">Historial</button>
+                <button type="button" id="btn-help" class="btn btn-secondary btn-sm">Guía / FAQ</button>
+                <button type="button" id="btn-theme" class="btn btn-secondary btn-sm">Modo oscuro</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Tarjetas de resumen -->
+        <section class="summary-grid" aria-label="Resumen del inventario">
+            <article class="card">
+                <h3>Total productos</h3>
+                <p id="total-productos">0</p>
+            </article>
+            <article class="card">
+                <h3>Unidades en stock</h3>
+                <p id="total-unidades">0</p>
+            </article>
+            <article class="card card-alert">
+                <h3>Bajo stock</h3>
+                <p id="total-bajo-stock">0</p>
+            </article>
+            <article class="card">
+                <h3>Valor total</h3>
+                <p id="valor-total">$0.00</p>
+            </article>
+        </section>
+
+        <!-- Formulario CRUD -->
+        <section class="panel">
+            <h2 id="form-title">Agregar producto</h2>
+            <form id="product-form">
+                <input type="hidden" id="product-id" />
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" placeholder="Ej. Teclado mecánico" required />
+                    </div>
+
+                    <div class="field">
+                        <label for="categoria">Categoría</label>
+                        <div class="category-row">
+                            <select id="categoria" required></select>
+                            <button type="button" id="btn-toggle-cat" class="btn btn-secondary btn-sm">+ Nueva</button>
+                        </div>
+
+                        <div id="new-category-box" class="new-category-box hidden">
+                            <input type="text" id="nueva-categoria" placeholder="Ej. Repuestos" maxlength="40" />
+                            <button type="button" id="btn-add-cat" class="btn btn-primary btn-sm">Añadir</button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="precio">Precio ($)</label>
+                        <input type="number" id="precio" min="0" step="0.01" placeholder="0.00" required />
+                    </div>
+
+                    <div class="field">
+                        <label for="stock">Stock actual</label>
+                        <input type="number" id="stock" min="0" step="1" placeholder="0" required />
+                    </div>
+
+                    <div class="field">
+                        <label for="stock-min">Stock mínimo</label>
+                        <input type="number" id="stock-min" min="0" step="1" placeholder="5" required />
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="btn-submit" class="btn btn-primary">Guardar producto</button>
+                    <button type="button" id="btn-cancel" class="btn btn-secondary hidden">Cancelar edición</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Buscador, respaldos y tabla -->
+        <section class="panel">
+            <div class="toolbar">
+                <h2>Productos</h2>
+                <div class="filters">
+                    <input type="search" id="search-input" placeholder="Buscar por nombre o categoría..." />
+                    <select id="filter-stock" aria-label="Filtrar por estado de stock">
+                        <option value="todos">Todos</option>
+                        <option value="bajo">Solo bajo stock</option>
+                        <option value="ok">Stock normal</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="backup-bar" aria-label="Respaldo y exportación">
+                <button type="button" id="btn-export-json" class="btn btn-secondary btn-sm">Exportar JSON</button>
+                <button type="button" id="btn-import-json" class="btn btn-secondary btn-sm">Importar JSON</button>
+                <button type="button" id="btn-export-csv" class="btn btn-secondary btn-sm">Exportar CSV</button>
+                <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
+                <span id="status-msg" class="status-msg" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Mínimo</th>
+                            <th>Estado</th>
+                            <th>Actualizado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="product-list"></tbody>
+                </table>
+            </div>
+            <p id="empty-state" class="empty-state">No hay productos registrados todavía.</p>
+        </section>
+
+        <!-- Historial de movimientos -->
+        <section id="history-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="history-title">
+            <div class="modal-backdrop" data-close-history></div>
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h2 id="history-title">Historial reciente</h2>
+                    <div class="header-actions">
+                        <button type="button" id="btn-clear-history" class="btn btn-danger btn-sm">Limpiar</button>
+                        <button type="button" id="btn-close-history" class="btn btn-secondary btn-sm">Cerrar</button>
+                    </div>
+                </div>
+                <p class="help-tip">Registro local de creaciones, ediciones, ajustes de stock, eliminaciones e importaciones (últimos 50 eventos).</p>
+                <ul id="history-list" class="history-list"></ul>
+                <p id="history-empty" class="empty-state">No hay movimientos registrados todavía.</p>
+            </div>
+        </section>
+
+        <!-- Guía rápida / FAQ -->
+        <section id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+            <div class="modal-backdrop" data-close-help></div>
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h2 id="help-title">Guía rápida y preguntas frecuentes</h2>
+                    <button type="button" id="btn-close-help" class="btn btn-secondary btn-sm">Cerrar</button>
+                </div>
+
+                <p id="help-tip" class="help-tip"></p>
+
+                <div class="faq-list">
+                    <details open>
+                        <summary>¿Qué significa Stock, Mínimo y Bajo stock?</summary>
+                        <p><strong>Stock</strong> es lo que tienes a la mano hoy. <strong>Mínimo</strong> es el piso de aviso. Si tu stock es igual o menor al mínimo, entra en <strong>Bajo stock</strong> para que sepas qué reponer.</p>
+                    </details>
+                    <details>
+                        <summary>¿Dónde se guardan mis datos?</summary>
+                        <p>En el almacenamiento local de este navegador (<code>localStorage</code>). Se guardan al instante al crear, editar, sumar/restar o borrar, sin depender de servidor.</p>
+                    </details>
+                    <details>
+                        <summary>¿Para qué sirven JSON y CSV?</summary>
+                        <p><strong>JSON</strong> es el respaldo completo para migrar o restaurar productos, categorías e historial. <strong>CSV</strong> es ideal para abrir en Excel o Google Sheets.</p>
+                    </details>
+                    <details>
+                        <summary>¿Puedo ver esto desde otro teléfono o PC?</summary>
+                        <p>En esta v1 cada equipo tiene su propia copia local. La sincronización en nube (como Google Drive) queda pensada para una versión superior.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Confirmación personalizada -->
+        <section id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+            <div class="modal-backdrop" data-close-confirm></div>
+            <div class="modal-card modal-card-sm">
+                <div class="modal-header">
+                    <h2 id="confirm-title">Confirmar acción</h2>
+                    <button type="button" id="btn-close-confirm" class="btn btn-secondary btn-sm">Cerrar</button>
+                </div>
+                <p id="confirm-message" class="help-tip"></p>
+                <div class="form-actions">
+                    <button type="button" id="btn-confirm-cancel" class="btn btn-secondary">Cancelar</button>
+                    <button type="button" id="btn-confirm-accept" class="btn btn-danger">Confirmar</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
