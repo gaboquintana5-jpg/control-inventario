@@ -2,9 +2,10 @@
 
 Aplicación web ligera para llevar el inventario de un pequeño negocio. Está hecha con **HTML, CSS y JavaScript puro**, sin librerías ni servidor: se abre en el navegador y funciona.
 
-**[Probar la demo en vivo](https://gaboquintana5-jpg.github.io/control-inventario/)**
+**[Probar la demo en vivo](https://gabrielquintana-dev.github.io/control-inventario/)**
 
-![Captura de la aplicación](captura.png) 
+<!-- Cuando subas una captura de pantalla al repositorio (por ejemplo "captura.png"), quita las marcas de comentario de la línea de abajo -->
+<!-- ![Captura de la aplicación](captura.png) -->
 
 ## ¿Para qué sirve?
 
@@ -24,7 +25,7 @@ Permite registrar productos, ver cuáles se están agotando y sacar reportes par
 
 ## Cómo usarla
 
-1. Abre la [demo](https://gaboquintana5-jpg.github.io/control-inventario/).
+1. Abre la [demo](https://gabrielquintana-dev.github.io/control-inventario/).
 2. Agrega 2 o 3 productos con su stock y su stock mínimo.
 3. Usa `+` y `-` para cambiar el stock. Cuando baje del mínimo, verás la alerta.
 4. Exporta un respaldo en JSON para guardar tus datos o un CSV para abrirlo en Excel.
@@ -67,4 +68,4 @@ Este proyecto lo desarrollé con apoyo de inteligencia artificial (Gemini) como 
 
 ## Autor
 
-**Gabriel Quintana** · [GitHub](https://github.com/gaboquintana5-jpg)
+**Gabriel Quintana** · [GitHub](https://github.com/gabrielquintana-dev)
